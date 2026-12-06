@@ -1,0 +1,21 @@
+{
+  "source_checkpoint": "D:\\Code\\Deep_Learning\\NỘP BÀI\\LAB\\LAB1_FashionMNIST_Group10\\outputs\\runs\\A\\best_model.pth",
+  "final_checkpoint": "D:\\Code\\Deep_Learning\\NỘP BÀI\\LAB\\LAB1_FashionMNIST_Group10\\outputs\\final_model\\best_model.pth",
+  "sha256": "bd9a9cf914ce11f8608b708043d6bd4982f6c12945e90b6fab3027e624cbd1f6",
+  "candidate_runs": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "selection_info": {
+    "run_id": "A",
+    "best_epoch": 8,
+    "checkpoint_path": "D:\\Code\\Deep_Learning\\NỘP BÀI\\LAB\\LAB1_FashionMNIST_Group10\\outputs\\runs\\A\\best_model.pth",
+    "val_metrics": {
+      "loss": 0.19310400396585464,
+      "accuracy": 0.931
+    },
+    "criterion": "highest best_val_accuracy (within 0.001 tie tolerance on 6,000 val samples, prefer fewest parameters, then lowest best_val_loss)"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "C",
+  "seed": 42,
+  "device": "cpu",
+  "status": "completed",
+  "training_status": "trained",
+  "best_epoch": 10,
+  "best_val_accuracy": 0.8973333333333333,
+  "best_val_loss": 0.2805414275725683
+}

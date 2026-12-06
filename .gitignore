@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+data/*
+!data/README.md
+*.pth
+*.pt
+**/data/**
+!data/README.md
+.pytest_cache/
+_ref_extract/
+!outputs/final/best_model.pth
+!outputs/final_model/best_model.pth

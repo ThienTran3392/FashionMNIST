@@ -1,0 +1,11 @@
+{
+  "source_checkpoint": "D:\\Code\\Deep_Learning\\LAB\\LAB1_FashionMNIST-Git\\outputs\\runs\\A\\best_model.pth",
+  "final_checkpoint": "D:\\Code\\Deep_Learning\\LAB\\LAB1_FashionMNIST-Git\\outputs\\final\\best_model.pth",
+  "sha256": "bd9a9cf914ce11f8608b708043d6bd4982f6c12945e90b6fab3027e624cbd1f6",
+  "candidate_runs": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ]
+}

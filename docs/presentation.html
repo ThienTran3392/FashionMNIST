@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Báo cáo Lab 1 Học Sâu - Phân loại ảnh Fashion-MNIST bằng mạng tích chập FashionCNN.">
+  <title>Báo cáo Lab 1: Fashion-MNIST CNN | Nhóm 10</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b3a;
+      --muted: #607184;
+      --navy: #173b61;
+      --blue: #3977b8;
+      --teal: #16877b;
+      --pale: #f3f7fb;
+      --line: #dce5ee;
+      --green: #2e8b57;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --shadow: 0 10px 28px rgba(27, 55, 82, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--pale);
+      color: var(--ink);
+      font: 16px/1.7 "Segoe UI", "Noto Sans", Arial, sans-serif;
+    }
+    a { color: var(--blue); }
+    .hero {
+      padding: 54px 24px 44px;
+      color: #fff;
+      background: linear-gradient(125deg, #153756, #23698a 68%, #16877b);
+    }
+    .hero-inner, main, footer {
+      width: min(1060px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+    .eyebrow {
+      color: #b7e5df;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 900px;
+      margin: 10px 0 8px;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.16;
+    }
+    .subtitle {
+      max-width: 820px;
+      margin: 12px 0 0;
+      color: #e2edf5;
+      font-size: 1.06rem;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .meta span {
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      color: #f4fbff;
+      font-size: .88rem;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 0; }
+    .metric {
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 12px;
+      background: rgba(255,255,255,.1);
+    }
+    .metric strong { display: block; color: #fff; font-size: 1.75rem; line-height: 1.2; }
+    .metric span { color: #e2edf5; font-size: .9rem; }
+    nav {
+      position: sticky;
+      z-index: 3;
+      top: 0;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.97);
+    }
+    nav ul {
+      display: flex;
+      width: min(1060px, calc(100% - 36px));
+      gap: 18px;
+      margin: 0 auto;
+      padding: 12px 0;
+      list-style: none;
+      white-space: nowrap;
+    }
+    nav a { color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: none; }
+    nav a:hover { color: var(--teal); }
+    main { padding: 26px 0 50px; }
+    section, .summary, .conclusion {
+      margin: 20px 0;
+      padding: clamp(22px, 3.8vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 14px; color: var(--navy); font-size: clamp(1.4rem, 2.8vw, 1.85rem); line-height: 1.25; }
+    h3 { margin: 22px 0 8px; color: var(--navy); font-size: 1.12rem; }
+    p { margin: 10px 0; }
+    .lead { color: var(--muted); font-size: 1.05rem; }
+    .callout { margin: 16px 0; padding: 14px 18px; border-left: 4px solid var(--teal); border-radius: 6px; background: #eef8f6; }
+    .callout-warn { margin: 16px 0; padding: 14px 18px; border-left: 4px solid #d97706; border-radius: 6px; background: #fef7ed; }
+    .data-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .data-fact { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #f8fbfd; }
+    .data-fact b { display: block; margin-bottom: 4px; color: var(--navy); }
+    .note { color: var(--muted); font-size: .9rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 18px 0; }
+    .step { min-height: 126px; padding: 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: #f8fbfd; }
+    .step.warn { border-color: #f3c6c6; background: #fdf4f4; }
+    .step b { display: block; margin-bottom: 6px; color: var(--teal); font-size: .92rem; }
+    .step.warn b { color: var(--red); }
+    .step span { color: var(--muted); font-size: .85rem; line-height: 1.45; display: block; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; margin: 14px 0; border-collapse: collapse; font-size: .94rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--navy); background: #f3f7fb; font-size: .88rem; }
+    tr:last-child td { border-bottom: 0; }
+    tr.best-row td { background: #eef8f6; font-weight: 600; }
+    tr.todo-row td { background: #fffbeb; }
+    tr.zero-row td { background: #fef2f2; }
+    pre { overflow-x: auto; margin: 14px 0; padding: 15px 18px; border-radius: 10px; background: #172635; color: #e8f1f8; line-height: 1.5; font-size: .9rem; }
+    pre code { padding: 0; background: transparent; color: inherit; }
+    figure { margin: 14px 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: .88rem; text-align: center; }
+    code { padding: .12em .38em; border-radius: 4px; background: #f0f4f7; color: #244e70; font: .9em Consolas, "Courier New", monospace; }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #e9f6ef; color: var(--green); font-size: .8rem; font-weight: 700; }
+    .tag-no { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #fdecec; color: var(--red); font-size: .8rem; font-weight: 700; }
+    .tag-todo { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #fef3c7; color: var(--amber); font-size: .8rem; font-weight: 700; }
+    .tag-blue { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #eaf2fb; color: var(--navy); font-size: .8rem; font-weight: 700; }
+    .chart-box { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: #f8fbfd; margin: 16px 0; }
+    .conclusion { border: 0; color: #fff; background: linear-gradient(125deg, #173b61, #16877b); }
+    .conclusion h2 { color: #fff; }
+    .conclusion p { color: #eaf5f5; }
+    footer { padding: 4px 0 36px; color: var(--muted); font-size: .88rem; text-align: center; }
+    @media (max-width: 820px) {
+      .metrics, .grid-2, .data-facts, .steps { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .hero { padding: 38px 18px 30px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      nav { display: none; }
+      .hero { padding: 28px 0; print-color-adjust: exact; }
+      .hero-inner, main, footer { width: 100%; }
+      section, .summary, .conclusion { break-inside: avoid; box-shadow: none; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Báo cáo Thực hành Lab 1 · Môn Học Sâu (Deep Learning) · PyTorch</div>
+      <h1>Phân loại Ảnh Thời trang Fashion-MNIST bằng Mạng Tích chập (FashionCNN)</h1>
+      <p class="subtitle">Hệ thống phân loại 10 lớp trang phục (70.000 ảnh 28x28 grayscale) · Đối chứng BaselineMLP và khảo sát 4 cấu hình siêu tham số A, B, C, D</p>
+      <div class="meta">
+        <span>Bài toán: Multi-class Image Classification (10 lớp)</span>
+        <span>Mô hình chính: FashionCNN (1,70M tham số)</span>
+        <span>Đối chứng: BaselineMLP (101,7K tham số)</span>
+        <span>Tập Test độc lập: 10.000 ảnh</span>
+        <span>GitHub: <a href="https://github.com/ThienTran3392/FashionMNIST.git" target="_blank" rel="noopener" style="color:#b7e5df;">ThienTran3392/FashionMNIST</a></span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>92,60%</strong><span>Test Accuracy · FashionCNN Run A (Macro F1: 0,9249)</span></div>
+        <div class="metric"><strong>+5,73%</strong><span>Vượt trội BaselineMLP 86,87% (McNemar p &lt; 0,001)</span></div>
+        <div class="metric"><strong>31 / 31</strong><span>Unit &amp; Contract Tests PASS · Demo 10/10 đúng</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Mục lục báo cáo">
+    <ul>
+      <li><a href="#tom-tat">Tóm tắt</a></li>
+      <li><a href="#phan-cong">1. Phân công</a></li>
+      <li><a href="#muc-tieu">2. Đề bài &amp; Mục tiêu</a></li>
+      <li><a href="#du-lieu">3. Dữ liệu</a></li>
+      <li><a href="#mo-hinh">4. Mô hình</a></li>
+      <li><a href="#huan-luyen">5. Thử nghiệm A–D</a></li>
+      <li><a href="#ket-qua">6. Kết quả &amp; McNemar</a></li>
+      <li><a href="#phan-tich-loi">7. Phân tích lỗi</a></li>
+      <li><a href="#demo">8. Demo &amp; Kiểm thử</a></li>
+      <li><a href="#ket-luan">9. Kết luận</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- TÓM TẮT -->
+    <section class="summary" id="tom-tat">
+      <h2>Tóm tắt</h2>
+      <p class="lead">Bài thực hành xây dựng pipeline phân loại 10 nhóm trang phục trên bộ dữ liệu <b>Fashion-MNIST</b> bằng PyTorch. Mã nguồn gồm bộ CLI điều phối (<code>main.py</code>, <code>configs/</code>, <code>reports/sections/</code>) và gói mô-đun cốt lõi (<code>src/lab1/</code>, script <code>01..03</code>, báo cáo JSON/PNG, bộ test <code>pytest</code>).</p>
+      <p><b>Cách làm.</b> Tập train gốc 60.000 ảnh được tách trước khi huấn luyện thành 54.000 train và 6.000 validation (<code>seed = 42</code>, rời nhau hoàn toàn), giữ nguyên 10.000 ảnh test. Nhóm xây dựng <code>BaselineMLP</code> (5 epoch) làm mốc đối chứng, thiết kế <code>FashionCNN</code> (3 khối tích chập + BatchNorm + Dropout 0,5) và chạy đủ 10 epoch cho 4 cấu hình siêu tham số A, B, C, D. Việc chọn mô hình dựa hoàn toàn trên tập validation.</p>
+      <p><b>Kết quả chính.</b> <b>Run A</b> (<code>[32, 64, 128]</code>, <code>lr = 0,001</code>) đạt validation accuracy <b>93,10%</b> và trên tập test 10.000 mẫu đạt <b>92,60%</b>, Macro F1 <b>0,9249</b>, Test Loss <b>0,2101</b>. So với BaselineMLP (<b>86,87%</b>), FashionCNN tăng <b>5,73 điểm %</b> với kiểm định McNemar theo từng mẫu cho <code>χ² = 339,75</code> (<code>p ≈ 7,23 × 10⁻⁷⁶</code>).</p>
+      <div class="callout"><b>Nhận định và giới hạn chính.</b> Run D (3.584.650 tham số, gấp 2,11× Run A) đạt validation 93,17%, chỉ hơn Run A 0,07 điểm % (~4/6.000 ảnh val). Trong ngưỡng hòa 0,10%, nhóm chọn mô hình gọn hơn là Run A (1.701.578 tham số) mà không dùng tập test để chọn. Hạn chế chính nằm ở độ phân giải 28x28 grayscale khiến các lớp áo tương đồng (<code>Shirt</code> vs <code>T-shirt/top</code>) dễ nhầm lẫn.</div>
+    </section>
+
+    <!-- 1. PHÂN CÔNG NHÓM & RÀNG BUỘC PIPELINE -->
+    <section id="phan-cong">
+      <h2>1. Phân công nhóm và quan hệ ràng buộc trong pipeline</h2>
+      <p>Sáu thành viên được phân công tách biệt theo từng module nhưng ràng buộc chặt chẽ qua file hợp đồng <code>docs/TEAM_CONTRACT.md</code> và cấu trúc checkpoint chung: đầu ra của khâu trước là đầu vào bắt buộc của khâu sau.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:46px;">STT</th>
+              <th style="width:190px;">Họ và Tên</th>
+              <th style="width:130px;">MSSV</th>
+              <th>Công việc phân công &amp; Ràng buộc đầu vào / đầu ra</th>
+              <th style="width:100px;">Đóng góp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1</b></td>
+              <td><b>Trần Ngọc Thiện</b><br><span class="note">Nhóm trưởng</span></td>
+              <td><code>072206002792</code></td>
+              <td>Định nghĩa hợp đồng giao diện (<code>TEAM_CONTRACT.md</code>), viết <code>config.py</code>, <code>utils.py</code>, <code>main.py</code>, tổng hợp Notebook, <code>REPORT.md</code> và HTML báo cáo. Phối hợp cùng #2 và #4 hoàn thiện phần suy luận và kiểm thử thay #6.</td>
+              <td><span class="tag">100%</span></td>
+            </tr>
+            <tr>
+              <td><b>2</b></td>
+              <td><b>Phạm Quốc Bảo</b></td>
+              <td><code>038206013299</code></td>
+              <td>Nhận cấu hình từ #1; tải FashionMNIST, chia disjoint 54k/6k/10k (<code>seed=42</code>), xuất <code>split_indices.json</code> và hàm <code>build_dataloaders()</code> làm đầu vào duy nhất cho #3, #4, #5.</td>
+              <td><span class="tag">100%</span></td>
+            </tr>
+            <tr>
+              <td><b>3</b></td>
+              <td><b>Trần Minh Khoa</b></td>
+              <td><code>052206011144</code></td>
+              <td>Nhận Test DataLoader (#2), checkpoint tối ưu (#5/#4) và <code>baseline_report.json</code> (#5); đánh giá 1 lần trên 10.000 mẫu test (92,60%), tính McNemar Test, vẽ confusion matrix và đồ thị huấn luyện cho #1.</td>
+              <td><span class="tag">100%</span></td>
+            </tr>
+            <tr>
+              <td><b>4</b></td>
+              <td><b>Nguyễn Đức Bình</b></td>
+              <td><code>035206000039</code></td>
+              <td>Nhận DataLoader (#2) và chuẩn tensor (#1); xây dựng kiến trúc <code>FashionCNN</code> (3 khối Conv + BatchNorm + Dropout 0,5) và hàm huấn luyện <code>fit()</code> lưu checkpoint chuẩn giao cho #5 và #3.</td>
+              <td><span class="tag">100%</span></td>
+            </tr>
+            <tr>
+              <td><b>5</b></td>
+              <td><b>Lê Tuấn Hưng</b></td>
+              <td><code>049206005277</code></td>
+              <td>Nhận DataLoader (#2) và <code>FashionCNN</code>/<code>fit()</code> (#4); chạy đối chứng <code>BaselineMLP</code> và 4 cấu hình <code>configs/A..D.json</code> (10 epoch), chọn Run A lưu kèm SHA-256 giao cho #3.</td>
+              <td><span class="tag">100%</span></td>
+            </tr>
+            <tr class="zero-row">
+              <td><b>6</b></td>
+              <td><b>Phạm Quốc Việt</b></td>
+              <td><code>086206001452</code></td>
+              <td><i>(Phân công ban đầu)</i>: Nhận checkpoint từ #5 để viết module suy luận (<code>predict.py</code>, <code>03_predict_demo.py</code>) và bộ kiểm thử hợp đồng (<code>test_tv6.py</code>). <b>Thành viên không thực hiện — #1, #2, #4 làm thay.</b></td>
+              <td><span class="tag-no">0%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="steps">
+        <div class="step"><b>01 · Thiện (100%)</b><span>Chốt <code>TEAM_CONTRACT</code>, <code>config.py</code>, <code>main.py</code> làm khung cho cả nhóm.</span></div>
+        <div class="step"><b>02 · Bảo (100%)</b><span>Tạo <code>split_indices.json</code> (54k/6k) và cấp <code>DataLoader</code>.</span></div>
+        <div class="step"><b>03 · Bình (100%)</b><span>Code <code>FashionCNN</code> và <code>fit()</code> xuất checkpoint đúng 7 khóa.</span></div>
+        <div class="step"><b>04 · Hưng (100%)</b><span>Chạy Baseline &amp; 4 run A–D, chọn Run A lưu <code>final_model/</code>.</span></div>
+        <div class="step"><b>05 · Khoa (100%)</b><span>Chạy test 1 lần (92,60%), McNemar, vẽ biểu đồ và phân tích lỗi.</span></div>
+        <div class="step warn"><b>06 · Việt (0%)</b><span>Demo &amp; 31 test (không làm; Thiện, Bảo, Bình làm thay).</span></div>
+      </div>
+      <p class="note">Chạy <code>python main.py --mode check</code> để xác thực tự động 32 file bắt buộc, chữ ký hàm từng thành viên và 4 file cấu hình A, B, C, D.</p>
+    </section>
+
+    <!-- 2. ĐỀ BÀI, PHẠM VI & MỤC TIÊU -->
+    <section id="muc-tieu">
+      <h2>2. Đề bài, phạm vi và mục tiêu đo lường</h2>
+      <p>Bài toán yêu cầu phân loại ảnh đầu vào kích thước <code>[1, 28, 28]</code> thành một trong 10 nhãn trang phục <code>{0..9}</code>. Phục vụ học phần Học sâu và bài toán tự động phân nhóm sản phẩm thời trang khi ảnh đầu vào có độ phân giải thấp và nhiều lớp có hình dáng tương đồng.</p>
+
+      <div class="data-facts">
+        <div class="data-fact">
+          <b>Phạm vi bắt buộc</b>
+          Tải và chia FashionMNIST không rò rỉ; xây dựng kiến trúc CNN và training loop trong PyTorch; khảo sát ít nhất 3 cấu hình siêu tham số; đánh giá test kèm confusion matrix; viết demo dự đoán và unit test.
+        </div>
+        <div class="data-fact">
+          <b>Phạm vi mở rộng đã hoàn thành</b>
+          Xây dựng đối chứng thật <code>BaselineMLP</code> (5 epoch); kiểm định McNemar theo từng mẫu; hợp đồng ghép code <code>TEAM_CONTRACT.md</code>; 13 contract tests <code>test_tv6.py</code>; Notebook HTML và báo cáo live-preview.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mục tiêu đặt ra</th><th>Ngưỡng kỳ vọng</th><th>Kết quả đạt được (Run A)</th><th>Trạng thái</th></tr></thead>
+          <tbody>
+            <tr><td>Độ chính xác tập Test (Accuracy)</td><td>&ge; 90,0% – 92,0%</td><td><b>92,60%</b> (10.000 mẫu)</td><td><span class="tag">Đạt</span></td></tr>
+            <tr><td>Macro F1-Score</td><td>&ge; 0,90</td><td><b>0,9249</b></td><td><span class="tag">Đạt</span></td></tr>
+            <tr><td>Vượt trội BaselineMLP</td><td>p &lt; 0,05 (McNemar)</td><td><b>+5,73%</b> (<code>χ² = 339,75</code>)</td><td><span class="tag">Đạt</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. DỮ LIỆU VÀ TIỀN XỬ LÝ -->
+    <section id="du-lieu">
+      <h2>3. Dữ liệu và tiền xử lý</h2>
+      <p>Nguồn dữ liệu là <b>Fashion-MNIST</b> (Zalando Research) qua <code>torchvision.datasets.FashionMNIST</code>, gồm 60.000 ảnh train gốc và 10.000 ảnh test (lưu offline tại <code>data/FashionMNIST/raw/</code>). Ảnh là grayscale 8-bit kích thước <code>28x28</code>.</p>
+
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead><tr><th>Tập dữ liệu</th><th>Số mẫu</th><th>Tỷ lệ</th><th>Vai trò</th></tr></thead>
+            <tbody>
+              <tr><td><b>Train</b></td><td>54.000</td><td>77,1%</td><td>Cập nhật trọng số mô hình</td></tr>
+              <tr><td><b>Validation</b></td><td>6.000</td><td>8,6%</td><td>Chọn epoch và cấu hình tốt nhất</td></tr>
+              <tr><td><b>Test</b></td><td>10.000</td><td>14,3%</td><td>Đánh giá 1 lần duy nhất sau khi chốt</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><b>Chia tập:</b> Dùng <code>torch.randperm</code> với <code>seed = 42</code>, lưu tại <code>outputs/split_indices.json</code>; kiểm tra rời nhau (<code>isdisjoint == True</code>).</li>
+            <li><b>Transform:</b> Chỉ dùng <code>transforms.ToTensor()</code> đưa pixel về <code>[0.0, 1.0]</code> nhằm giữ công bằng giữa 4 run.</li>
+          </ul>
+        </div>
+
+        <figure>
+          <img src="../outputs/reports/sample_images.png" alt="Ảnh mẫu 10 lớp trang phục FashionMNIST">
+          <figcaption>Hình 1: Mẫu ảnh đại diện 10 lớp trang phục trong Fashion-MNIST (tạo bởi <code>src/01_prepare_data.py</code>).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. MÔ HÌNH VÀ PHƯƠNG PHÁP -->
+    <section id="mo-hinh">
+      <h2>4. Kiến trúc mô hình FashionCNN và BaselineMLP</h2>
+      <p><code>BaselineMLP</code> kéo phẳng ảnh thành vector 784 chiều nên đánh mất quan hệ lân cận không gian giữa các pixel. <code>FashionCNN</code> giữ nguyên cấu trúc 2D qua 3 khối tích chập kết hợp <code>BatchNorm2d</code> và hai lớp <code>Dropout(0.5)</code> ở khối phân loại.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Khối / Tầng</th><th>Cấu hình lớp (Run A)</th><th>Kích thước đầu ra</th><th>Số tham số</th></tr></thead>
+          <tbody>
+            <tr><td>Đầu vào</td><td>Ảnh xám 1 kênh chuẩn hóa [0, 1]</td><td><code>[B, 1, 28, 28]</code></td><td>0</td></tr>
+            <tr><td>Conv Block 1</td><td><code>Conv2d(1, 32, 3, pad=1)</code> → BN → ReLU → MaxPool(2)</td><td><code>[B, 32, 14, 14]</code></td><td>384</td></tr>
+            <tr><td>Conv Block 2</td><td><code>Conv2d(32, 64, 3, pad=1)</code> → BN → ReLU → MaxPool(2)</td><td><code>[B, 64, 7, 7]</code></td><td>18.624</td></tr>
+            <tr><td>Conv Block 3</td><td><code>Conv2d(64, 128, 3, pad=1)</code> → BN → ReLU</td><td><code>[B, 128, 7, 7]</code></td><td>74.112</td></tr>
+            <tr><td>Classifier</td><td><code>Flatten</code> → Dropout(0.5) → <code>Linear(6272, 256)</code> → ReLU → Dropout(0.5) → <code>Linear(256, 10)</code></td><td><code>[B, 10]</code></td><td>1.608.458</td></tr>
+            <tr class="best-row"><td colspan="3">Tổng số tham số FashionCNN (Run A) / so với BaselineMLP (101.770 tham số)</td><td>1.701.578</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><b>Lưu ý kỹ thuật:</b> Mô hình trả về 10 <i>logits</i> thô, không gắn <code>Softmax</code> ở tầng cuối vì <code>nn.CrossEntropyLoss()</code> trong PyTorch đã tích hợp sẵn LogSoftmax để tránh sai số số học.</div>
+    </section>
+
+    <!-- 5. KHẢO SÁT 4 CẤU HÌNH A, B, C, D -->
+    <section id="huan-luyen">
+      <h2>5. Khảo sát 4 cấu hình siêu tham số (10 epoch)</h2>
+      <p>Cả 4 cấu hình dùng chung <code>seed = 42</code>, <code>batch_size = 64</code>, <code>optimizer = Adam</code>, <code>epochs = 10</code> trên cùng tập train/validation.</p>
+
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Run</th><th>Channels</th><th>LR</th><th>Best Ep</th><th>Val Loss</th><th>Val Acc</th></tr></thead>
+            <tbody>
+              <tr class="best-row"><td>A ★</td><td><code>[32,64,128]</code></td><td>0,001</td><td>8</td><td>0,1931</td><td>93,10%</td></tr>
+              <tr><td>B</td><td><code>[32,64,128]</code></td><td>0,0001</td><td>10</td><td>0,2072</td><td>92,37%</td></tr>
+              <tr><td>C</td><td><code>[32,64,128]</code></td><td>0,01</td><td>10</td><td>0,2805</td><td>89,73%</td></tr>
+              <tr><td>D</td><td><code>[64,128,256]</code></td><td>0,001</td><td>7</td><td>0,1921</td><td>93,17%</td></tr>
+            </tbody>
+          </table>
+          <p class="note"><b>Quy tắc chọn Run A:</b> Run D (3.584.650 tham số, gấp 2,11 lần Run A) có validation accuracy 93,17%, chỉ hơn Run A 0,07 điểm % (~4/6.000 ảnh validation). Trong ngưỡng hòa 0,10% trên val, nhóm chọn mô hình nhỏ hơn là Run A (1.701.578 tham số) mà không nhìn vào tập test.</p>
+          <pre><code># Trích kết quả Run A từ outputs/runs/A/history.csv
+Epoch  1: train_acc=0.8378  val_loss=0.2865  val_acc=0.8932
+Epoch  5: train_acc=0.9162  val_loss=0.2099  val_acc=0.9248
+Epoch  8: train_acc=0.9305  val_loss=0.1931  val_acc=0.9310  # Best Val
+Epoch 10: train_acc=0.9365  val_loss=0.2030  val_acc=0.9287</code></pre>
+        </div>
+
+        <figure>
+          <img src="../outputs/reports/training_curves.png" alt="Biểu đồ Validation Loss và Accuracy của 4 runs A, B, C, D">
+          <figcaption>Hình 2: Đường cong Validation Loss và Accuracy trong 10 epoch (Run C với lr=0,01 dao động mạnh ở các epoch sau).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. KẾT QUẢ TEST & MCNEMAR -->
+    <section id="ket-qua">
+      <h2>6. Kết quả trên tập Test (10.000 mẫu) và kiểm định McNemar</h2>
+      <div class="grid-2">
+        <div class="table-wrap">
+          <h3>6.1. So sánh trực tiếp với BaselineMLP</h3>
+          <p class="note">Lưu ý đối chứng: <code>BaselineMLP</code> (101.770 tham số) chạy 5 epoch làm mốc nhẹ; <code>FashionCNN</code> (1.701.578 tham số) chạy 10 epoch.</p>
+          <table>
+            <thead><tr><th>Chỉ số</th><th>BaselineMLP</th><th>FashionCNN (Run A)</th><th>Chênh lệch</th></tr></thead>
+            <tbody>
+              <tr class="best-row"><td>Test Accuracy</td><td>86,87%</td><td><b>92,60%</b></td><td><span class="tag">+5,73%</span></td></tr>
+              <tr><td>Macro F1-Score</td><td>86,94%</td><td><b>92,49%</b></td><td><span class="tag">+5,55%</span></td></tr>
+              <tr><td>Macro Precision</td><td>87,09%</td><td><b>92,56%</b></td><td><span class="tag">+5,47%</span></td></tr>
+              <tr><td>Macro Recall</td><td>86,87%</td><td><b>92,60%</b></td><td><span class="tag">+5,73%</span></td></tr>
+              <tr><td>Test Loss</td><td>—</td><td><b>0,2101</b></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3>6.2. Kiểm định McNemar (dữ liệu từng mẫu thật)</h3>
+          <p>So sánh dự đoán đúng/sai của <code>FashionCNN</code> và <code>BaselineMLP</code> trên cùng 10.000 mẫu test (<code>outputs/reports/evaluation_report.json</code>):</p>
+          <table>
+            <thead><tr><th>Bảng tiếp liên</th><th>MLP Đúng</th><th>MLP Sai</th></tr></thead>
+            <tbody>
+              <tr><td><b>CNN Đúng</b></td><td>8.492</td><td><b>768</b> (CNN thắng)</td></tr>
+              <tr><td><b>CNN Sai</b></td><td><b>195</b> (MLP thắng)</td><td>545</td></tr>
+            </tbody>
+          </table>
+          <p><code>χ² = (|768 − 195| − 1)² / (768 + 195) = 339,75</code> · <code>p &lt; 0,001</code> &rarr; Sự vượt trội của FashionCNN có ý nghĩa thống kê rõ rệt.</p>
+        </div>
+      </div>
+
+      <h3>6.3. F1-Score theo từng lớp trang phục</h3>
+      <div class="chart-box">
+        <svg viewBox="0 0 760 220" width="100%" style="display:block; max-width:780px; margin:0 auto;">
+          <text x="10" y="18" font-size="12" font-weight="700" fill="#173b61">F1-Score 10 lớp của FashionCNN Run A trên 10.000 mẫu test (%)</text>
+          <line x1="45" y1="175" x2="740" y2="175" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="45" y1="105" x2="740" y2="105" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+          <line x1="45" y1="35" x2="740" y2="35" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+          <text x="38" y="179" text-anchor="end" font-size="10" fill="#607184">0%</text>
+          <text x="38" y="109" text-anchor="end" font-size="10" fill="#607184">50%</text>
+          <text x="38" y="39" text-anchor="end" font-size="10" fill="#607184">100%</text>
+          <!-- Bars: max height 140px = 100% -->
+          <rect x="60" y="52" width="46" height="123" rx="4" fill="#3977b8"/><text x="83" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2b3a">88,0</text><text x="83" y="192" text-anchor="middle" font-size="10" fill="#173b61">T-shirt</text>
+          <rect x="128" y="37" width="46" height="138" rx="4" fill="#16877b"/><text x="151" y="31" text-anchor="middle" font-size="10" font-weight="700" fill="#16877b">98,8</text><text x="151" y="192" text-anchor="middle" font-size="10" fill="#173b61">Trouser</text>
+          <rect x="196" y="51" width="46" height="124" rx="4" fill="#3977b8"/><text x="219" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2b3a">88,7</text><text x="219" y="192" text-anchor="middle" font-size="10" fill="#173b61">Pullover</text>
+          <rect x="264" y="45" width="46" height="130" rx="4" fill="#23698a"/><text x="287" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2b3a">92,8</text><text x="287" y="192" text-anchor="middle" font-size="10" fill="#173b61">Dress</text>
+          <rect x="332" y="50" width="46" height="125" rx="4" fill="#3977b8"/><text x="355" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2b3a">89,0</text><text x="355" y="192" text-anchor="middle" font-size="10" fill="#173b61">Coat</text>
+          <rect x="400" y="37" width="46" height="138" rx="4" fill="#16877b"/><text x="423" y="31" text-anchor="middle" font-size="10" font-weight="700" fill="#16877b">98,4</text><text x="423" y="192" text-anchor="middle" font-size="10" fill="#173b61">Sandal</text>
+          <rect x="468" y="69" width="46" height="106" rx="4" fill="#b45309"/><text x="491" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">76,0</text><text x="491" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Shirt</text>
+          <rect x="536" y="39" width="46" height="136" rx="4" fill="#16877b"/><text x="559" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#16877b">96,9</text><text x="559" y="192" text-anchor="middle" font-size="10" fill="#173b61">Sneaker</text>
+          <rect x="604" y="37" width="46" height="138" rx="4" fill="#16877b"/><text x="627" y="31" text-anchor="middle" font-size="10" font-weight="700" fill="#16877b">98,9</text><text x="627" y="192" text-anchor="middle" font-size="10" fill="#173b61">Bag</text>
+          <rect x="672" y="39" width="46" height="136" rx="4" fill="#16877b"/><text x="695" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#16877b">97,3</text><text x="695" y="192" text-anchor="middle" font-size="10" fill="#173b61">Boot</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 7. PHÂN TÍCH LỖI -->
+    <section id="phan-tich-loi">
+      <h2>7. Ma trận nhầm lẫn và phân tích lỗi</h2>
+      <div class="grid-2">
+        <div>
+          <p>Nhóm lớp giày dép, túi xách và quần dài đạt F1 trên 96,9% nhờ đường bao hình học khác biệt rõ. Ngược lại, <b>Shirt</b> là lớp yếu nhất (Precision 84,29%, Recall 69,20%, F1 76,00%).</p>
+          <table>
+            <thead><tr><th>Nhãn thật &rarr; Dự đoán sai</th><th>Số mẫu</th><th>Nguyên nhân chính</th></tr></thead>
+            <tbody>
+              <tr><td><code>Shirt &rarr; T-shirt/top</code></td><td>129 (12,9%)</td><td>Ảnh 28x28 làm mờ chi tiết cổ áo và hàng cúc áo sơ mi</td></tr>
+              <tr><td><code>Shirt &rarr; Pullover</code></td><td>74 (7,4%)</td><td>Áo sơ mi dài tay có phom chữ nhật giống áo len chui đầu</td></tr>
+              <tr><td><code>Shirt &rarr; Coat</code></td><td>65 (6,5%)</td><td>Áo sơ mi đóng kín có viền thân gần trùng áo khoác</td></tr>
+              <tr><td><code>T-shirt/top &rarr; Shirt</code></td><td>55 (5,5%)</td><td>Nhầm lẫn đối xứng hai chiều ở nhóm áo thân trên</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Mô hình hầu như không bao giờ nhầm chéo giữa các nhóm lớn khác nhau (ví dụ: không nhầm Giày dép sang Áo hay Túi xách).</p>
+        </div>
+
+        <figure>
+          <img src="../outputs/reports/confusion_matrices.png" alt="Ma trận nhầm lẫn trên tập test">
+          <figcaption>Hình 3: Ma trận nhầm lẫn 10x10 của FashionCNN (Run A) trên 10.000 mẫu test.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Ảnh dự đoán đúng/sai trực tiếp từ Run A</h3>
+      <div class="grid-2">
+        <figure>
+          <img src="../outputs/reports/predictions.png" alt="Mẫu dự đoán của FashionCNN Run A">
+          <figcaption>Hình 4: 12 mẫu test đầu tiên dự đoán bằng checkpoint cuối Run A.</figcaption>
+        </figure>
+        <figure>
+          <img src="../outputs/reports/misclassified.png" alt="Mẫu dự đoán sai của FashionCNN Run A">
+          <figcaption>Hình 5: 12 mẫu dự đoán sai đầu tiên của Run A (tổng 740/10.000 lỗi).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. DEMO & KIỂM THỬ -->
+    <section id="demo">
+      <h2>8. Demo suy luận, kiểm thử tự động và cách chạy</h2>
+      <div class="callout-warn"><b>Ghi nhận thực tế về khâu #6 (Việt - 0%):</b> Theo phân công gốc, phần viết script suy luận (<code>03_predict_demo.py</code>, <code>predict.py</code>) và bộ kiểm thử hợp đồng <code>test_tv6.py</code> do Phạm Quốc Việt đảm nhiệm. Do thành viên không tham gia (0%), nhóm trưởng Trần Ngọc Thiện cùng Phạm Quốc Bảo và Nguyễn Đức Bình đã triển khai bổ sung toàn bộ để hệ thống đạt chuẩn kiểm thử.</div>
+
+      <div class="grid-2">
+        <div>
+          <h3>Kết quả Demo 10 mẫu đầu (<code>03_predict_demo.py</code>)</h3>
+          <table>
+            <thead><tr><th>Mẫu</th><th>Thực tế</th><th>Dự đoán</th><th>Độ tin cậy</th></tr></thead>
+            <tbody>
+              <tr><td>#0, #1, #2, #3</td><td>Boot, Pullover, Trouser (x2)</td><td>Đúng 4/4</td><td>100,0%</td></tr>
+              <tr><td>#4, #6</td><td>Shirt, Coat</td><td>Shirt, Coat</td><td>96,5% · 99,4%</td></tr>
+              <tr><td>#5, #7, #8, #9</td><td>Trouser, Shirt, Sandal, Sneaker</td><td>Đúng 4/4</td><td>100,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Lệnh kiểm tra nhanh khi báo cáo</h3>
+          <pre><code># 1. Kiểm tra 32 file cấu trúc và chữ ký hàm
+python main.py --mode check
+
+# 2. Chạy toàn bộ 31 unit &amp; contract tests
+python -m pytest -v
+
+# 3. Demo dự đoán trực tiếp 10 mẫu
+python src/03_predict_demo.py --num-samples 10</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KẾT LUẬN -->
+    <section class="conclusion" id="ket-luan">
+      <h2>9. Kết luận và hướng phát triển</h2>
+      <p>Hệ thống <b>FashionCNN</b> hoàn thành đầy đủ cả phần bắt buộc và phần mở rộng: đạt <b>92,60% Accuracy</b> (Macro F1 <b>0,9249</b>) trên 10.000 ảnh test, vượt <code>BaselineMLP</code> (86,87%) với ý nghĩa thống kê rõ rệt (<code>χ² = 339,75</code>) và vượt qua toàn bộ 31 bài kiểm thử tự động.</p>
+      <p><b>Hướng cải tiến tiếp theo:</b> Bổ sung Data Augmentation (<code>RandomHorizontalFlip</code>, <code>RandomCrop</code>), thử nghiệm kiến trúc Residual nhẹ và dùng <i>Label Smoothing</i> để giảm nhầm lẫn giữa các lớp áo tương đồng (Shirt vs T-shirt/top).</p>
+    </section>
+  </main>
+
+  <footer>
+    Báo cáo Lab 1 Deep Learning · Nhóm 10 · GitHub: <a href="https://github.com/ThienTran3392/FashionMNIST.git" target="_blank" rel="noopener">https://github.com/ThienTran3392/FashionMNIST.git</a> · Số liệu trích xuất từ <code>outputs/reports/</code>
+  </footer>
+</body>
+</html>

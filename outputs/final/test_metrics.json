@@ -1,0 +1,8 @@
+{
+  "loss": 0.21007454493045807,
+  "accuracy": 0.926,
+  "num_samples": 10000,
+  "run_id": "A",
+  "epoch": 8,
+  "checkpoint_path": "outputs/final/best_model.pth"
+}

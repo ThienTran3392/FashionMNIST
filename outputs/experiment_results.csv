@@ -1,0 +1,5 @@
+run_id,hidden_channels,learning_rate,batch_size,epochs,seed,best_epoch,best_val_accuracy,best_val_loss,duration_seconds,device,commit_sha,checkpoint_path
+A,"[32, 64, 128]",0.001,64,10,42,8,0.931,0.19310400396585464,N/A,cpu,N/A,D:\Code\Deep_Learning\NỘP BÀI\LAB\LAB1_FashionMNIST_Group10\outputs\runs\A\best_model.pth
+B,"[32, 64, 128]",0.0001,64,10,42,10,0.9236666666666666,0.20721534514427184,N/A,cpu,N/A,D:\Code\Deep_Learning\NỘP BÀI\LAB\LAB1_FashionMNIST_Group10\outputs\runs\B\best_model.pth
+C,"[32, 64, 128]",0.01,64,10,42,10,0.8973333333333333,0.2805414275725683,N/A,cpu,N/A,D:\Code\Deep_Learning\NỘP BÀI\LAB\LAB1_FashionMNIST_Group10\outputs\runs\C\best_model.pth
+D,"[64, 128, 256]",0.001,64,10,42,7,0.9316666666666666,0.1920764829913775,N/A,cpu,N/A,D:\Code\Deep_Learning\NỘP BÀI\LAB\LAB1_FashionMNIST_Group10\outputs\runs\D\best_model.pth

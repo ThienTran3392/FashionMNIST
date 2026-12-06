@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiến độ dự án – Lab 1: FashionMNIST CNN</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      color: #1d2b3a;
+      background: #fff;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    h1 { color: #173b61; font-size: 1.6rem; border-bottom: 1px solid #dce5ee; padding-bottom: 0.5rem; margin-bottom: 0.75rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #dce5ee; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f3f7fb; color: #173b61; font-weight: 600; }
+    tr:nth-child(even) { background: #fafcfe; }
+    tr.todo td { background: #fffbeb; }
+    tr.zero td { background: #fef2f2; }
+    code { background: #f0f4f7; color: #244e70; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.88em; }
+    .st-done { color: #2e8b57; font-weight: 600; }
+    .st-zero { color: #b91c1c; font-weight: 600; }
+    .note { color: #607184; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Tiến độ dự án – Lab 1: FashionMNIST CNN</h1>
+  <p><b>Thành viên:</b> #1 Trần Ngọc Thiện (072206002792 · 100%), #2 Phạm Quốc Bảo (038206013299 · 100%), #3 Trần Minh Khoa (052206011144 · 100%), #4 Nguyễn Đức Bình (035206000039 · 100%), #5 Lê Tuấn Hưng (049206005277 · 100%), #6 Phạm Quốc Việt (086206001452 · 0%).</p>
+  <p class="note">Quy trình 12 bước ràng buộc chặt chẽ giữa các thành viên theo chuẩn Lab1_DL_Group4 và E3_GROUP10_v2.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Bước thực hiện</th>
+        <th>Sản phẩm bàn giao</th>
+        <th>Phụ trách (MSSV · %)</th>
+        <th>Ràng buộc đầu vào / đầu ra</th>
+        <th>Trạng thái</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Tạo cấu trúc repo, hợp đồng code &amp; CLI</td>
+        <td><code>TEAM_CONTRACT.md</code>, <code>RULES.md</code>, <code>config.py</code>, <code>utils.py</code>, <code>main.py</code></td>
+        <td>#1 Trần Ngọc Thiện (072206002792 · 100%)</td>
+        <td>Định nghĩa chuẩn cho TV2–TV6</td>
+        <td class="st-done">Xong</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Dữ liệu &amp; chia tập disjoint 54k/6k/10k (seed=42)</td>
+        <td><code>src/lab1/data.py</code>, <code>01_prepare_data.py</code>, <code>split_indices.json</code></td>
+        <td>#2 Phạm Quốc Bảo (038206013299 · 100%)</td>
+        <td>Cấp <code>DataLoader</code> cho #3, #4, #5</td>
+        <td class="st-done">Xong</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Thiết kế kiến trúc mạng <code>FashionCNN</code></td>
+        <td><code>src/lab1/model.py</code>, <code>tests/test_model.py</code>, <code>docs/model.md</code></td>
+        <td>#4 Nguyễn Đức Bình (035206000039 · 100%)</td>
+        <td>Nhận tensor [B,1,28,28] từ #2</td>
+        <td class="st-done">Xong</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Vòng lặp huấn luyện PyTorch &amp; checkpoint</td>
+        <td><code>src/lab1/train.py</code>, <code>02_train_experiments.py</code>, <code>tests/test_train.py</code></td>
+        <td>#4 Nguyễn Đức Bình (035206000039 · 100%)</td>
+        <td>Cấp <code>fit()</code> cho #5 chạy A–D</td>
+        <td class="st-done">Xong</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>BaselineMLP &amp; chạy 4 cấu hình A/B/C/D (10 epoch)</td>
+        <td><code>baseline.py</code>, <code>configs/A..D.json</code>, <code>outputs/runs/{A..D}/</code></td>
+        <td>#5 Lê Tuấn Hưng (049206005277 · 100%)</td>
+        <td>Dùng <code>DataLoader</code> (#2) &amp; <code>fit()</code> (#4)</td>
+        <td class="st-done">Xong (Baseline 86.87%)</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Tổng hợp 4 runs &amp; chọn Run A (Occam's Razor)</td>
+        <td><code>experiments.py</code>, <code>experiment_results.csv</code>, <code>final_model/best_model.pth</code></td>
+        <td>#5 Lê Tuấn Hưng (049206005277 · 100%)</td>
+        <td>Xuất checkpoint tốt nhất cho #3</td>
+        <td class="st-done">Xong (Run A val 93.10%)</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Đánh giá Test (10k mẫu), McNemar &amp; lỗi sai</td>
+        <td><code>evaluate.py</code>, <code>final_evaluation.py</code>, <code>evaluation_report.json</code></td>
+        <td>#3 Trần Minh Khoa (052206011144 · 100%)</td>
+        <td>Đánh giá model #5 trên test #2</td>
+        <td class="st-done">Xong (Test 92.60%, χ²=339.75)</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Vẽ đường cong huấn luyện &amp; Confusion Matrix</td>
+        <td><code>plots.py</code>, <code>training_curves.png</code>, <code>confusion_matrices.png</code></td>
+        <td>#3 Trần Minh Khoa (052206011144 · 100%)</td>
+        <td>Cấp biểu đồ cho báo cáo &amp; slide</td>
+        <td class="st-done">Xong</td>
+      </tr>
+      <tr class="zero">
+        <td>9</td>
+        <td>Engine suy luận ảnh mới &amp; reload check</td>
+        <td><code>predict.py</code>, <code>03_predict_demo.py</code>, <code>demo_predictions.json</code></td>
+        <td>#6 Phạm Quốc Việt (086206001452 · <span class="st-zero">0%</span>) &rarr; #1 Thiện làm thay</td>
+        <td>Nhận checkpoint từ #5</td>
+        <td class="st-done">Nhóm gánh xong (10/10)</td>
+      </tr>
+      <tr class="zero">
+        <td>10</td>
+        <td>Kiểm thử tự động (31 tests) &amp; Smoke test</td>
+        <td><code>tests/</code>, <code>pytest.ini</code>, <code>docs/tests.md</code></td>
+        <td>#6 Phạm Quốc Việt (086206001452 · <span class="st-zero">0%</span>) &rarr; #1 Thiện, #2 Bảo &amp; #4 Bình gánh</td>
+        <td>Kiểm chứng toàn bộ code #1–#5</td>
+        <td class="st-done">31/31 PASS</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>Notebook tổng hợp A–Z &amp; bản HTML</td>
+        <td><code>Lab1_FashionMNIST_Final.ipynb</code>, <code>.html</code></td>
+        <td>#1 Trần Ngọc Thiện (072206002792 · 100%)</td>
+        <td>Tổng hợp kết quả của cả nhóm</td>
+        <td class="st-done">Xong</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>Báo cáo <code>REPORT.md</code>, Slide HTML &amp; PPTX</td>
+        <td><code>REPORT.md</code>, <code>README.md</code>, <code>presentation.html</code>, <code>presentation.pptx</code></td>
+        <td>Cả nhóm (5 thành viên tham gia)</td>
+        <td>Hoàn thiện tài liệu thuyết trình</td>
+        <td class="st-done">Xong</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

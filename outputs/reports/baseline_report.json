@@ -1,0 +1,54 @@
+{
+  "model_name": "BaselineMLP",
+  "architecture": "Flatten(784) -> Linear(128) -> ReLU -> Dropout(0.2) -> Linear(10)",
+  "num_parameters": 101770,
+  "epochs": 5,
+  "learning_rate": 0.001,
+  "training_time_seconds": 183.59,
+  "best_val_accuracy": 0.8732,
+  "test_metrics": {
+    "accuracy": 0.8687,
+    "macro_f1": 0.8694,
+    "macro_precision": 0.8709,
+    "macro_recall": 0.8687
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5911432720820109,
+      "train_acc": 0.7946111111111112,
+      "val_loss": 0.4456049678325653,
+      "val_acc": 0.8451666666666666
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.425369235029927,
+      "train_acc": 0.8485,
+      "val_loss": 0.3953705330689748,
+      "val_acc": 0.861
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3850649552521882,
+      "train_acc": 0.860574074074074,
+      "val_loss": 0.37323873821894327,
+      "val_acc": 0.8683333333333333
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.36119515123190704,
+      "train_acc": 0.87,
+      "val_loss": 0.3561672813097636,
+      "val_acc": 0.8731666666666666
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3454575924343533,
+      "train_acc": 0.8748148148148148,
+      "val_loss": 0.35323020990689596,
+      "val_acc": 0.8723333333333333
+    }
+  ],
+  "saved_model_path": "D:\\Code\\Deep_Learning\\NỘP BÀI\\LAB\\LAB1_FashionMNIST_Group10\\outputs\\baseline\\baseline_mlp.pth",
+  "test_predictions_path": "D:\\Code\\Deep_Learning\\NỘP BÀI\\LAB\\LAB1_FashionMNIST_Group10\\outputs\\baseline\\baseline_test_predictions.json"
+}

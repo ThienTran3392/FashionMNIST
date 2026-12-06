@@ -1,0 +1,300 @@
+{
+  "model_name": "FashionCNN",
+  "checkpoint_path": "D:\\Code\\Deep_Learning\\NỘP BÀI\\LAB\\LAB1_FashionMNIST_Group10\\outputs\\final_model\\best_model.pth",
+  "test_samples": 10000,
+  "test_loss": 0.2101,
+  "overall_metrics": {
+    "accuracy": 0.926,
+    "macro_precision": 0.9256,
+    "macro_recall": 0.926,
+    "macro_f1": 0.9249,
+    "weighted_f1": 0.9249
+  },
+  "per_class_metrics": [
+    {
+      "class_id": 0,
+      "class_name": "T-shirt/top",
+      "precision": 0.8513,
+      "recall": 0.91,
+      "f1_score": 0.8797,
+      "support": 1000
+    },
+    {
+      "class_id": 1,
+      "class_name": "Trouser",
+      "precision": 0.9939,
+      "recall": 0.983,
+      "f1_score": 0.9884,
+      "support": 1000
+    },
+    {
+      "class_id": 2,
+      "class_name": "Pullover",
+      "precision": 0.8695,
+      "recall": 0.906,
+      "f1_score": 0.8874,
+      "support": 1000
+    },
+    {
+      "class_id": 3,
+      "class_name": "Dress",
+      "precision": 0.9138,
+      "recall": 0.943,
+      "f1_score": 0.9281,
+      "support": 1000
+    },
+    {
+      "class_id": 4,
+      "class_name": "Coat",
+      "precision": 0.8708,
+      "recall": 0.91,
+      "f1_score": 0.89,
+      "support": 1000
+    },
+    {
+      "class_id": 5,
+      "class_name": "Sandal",
+      "precision": 0.985,
+      "recall": 0.983,
+      "f1_score": 0.984,
+      "support": 1000
+    },
+    {
+      "class_id": 6,
+      "class_name": "Shirt",
+      "precision": 0.8429,
+      "recall": 0.692,
+      "f1_score": 0.76,
+      "support": 1000
+    },
+    {
+      "class_id": 7,
+      "class_name": "Sneaker",
+      "precision": 0.9681,
+      "recall": 0.97,
+      "f1_score": 0.969,
+      "support": 1000
+    },
+    {
+      "class_id": 8,
+      "class_name": "Bag",
+      "precision": 0.99,
+      "recall": 0.988,
+      "f1_score": 0.989,
+      "support": 1000
+    },
+    {
+      "class_id": 9,
+      "class_name": "Ankle boot",
+      "precision": 0.9711,
+      "recall": 0.975,
+      "f1_score": 0.9731,
+      "support": 1000
+    }
+  ],
+  "top_misclassified_pairs": [
+    {
+      "true_class": "Shirt",
+      "predicted_class": "T-shirt/top",
+      "count": 129,
+      "percentage_of_true": 12.9
+    },
+    {
+      "true_class": "Shirt",
+      "predicted_class": "Pullover",
+      "count": 74,
+      "percentage_of_true": 7.4
+    },
+    {
+      "true_class": "Shirt",
+      "predicted_class": "Coat",
+      "count": 65,
+      "percentage_of_true": 6.5
+    },
+    {
+      "true_class": "T-shirt/top",
+      "predicted_class": "Shirt",
+      "count": 55,
+      "percentage_of_true": 5.5
+    },
+    {
+      "true_class": "Pullover",
+      "predicted_class": "Coat",
+      "count": 44,
+      "percentage_of_true": 4.4
+    },
+    {
+      "true_class": "Shirt",
+      "predicted_class": "Dress",
+      "count": 35,
+      "percentage_of_true": 3.5
+    },
+    {
+      "true_class": "Coat",
+      "predicted_class": "Shirt",
+      "count": 32,
+      "percentage_of_true": 3.2
+    },
+    {
+      "true_class": "Coat",
+      "predicted_class": "Pullover",
+      "count": 32,
+      "percentage_of_true": 3.2
+    },
+    {
+      "true_class": "Pullover",
+      "predicted_class": "Shirt",
+      "count": 27,
+      "percentage_of_true": 2.7
+    },
+    {
+      "true_class": "Coat",
+      "predicted_class": "Dress",
+      "count": 25,
+      "percentage_of_true": 2.5
+    }
+  ],
+  "baseline_comparison": {
+    "baseline_model": "BaselineMLP",
+    "baseline_accuracy": 0.8687,
+    "cnn_accuracy": 0.926,
+    "accuracy_improvement": 0.0573,
+    "baseline_macro_f1": 0.8694,
+    "cnn_macro_f1": 0.9249,
+    "mcnemar_test": {
+      "contingency_table": {
+        "both_correct": 8492,
+        "cnn_only": 768,
+        "baseline_only": 195,
+        "both_wrong": 545
+      },
+      "statistic": 339.75493250259603,
+      "p_value": 7.215094065599646e-76,
+      "significant": true,
+      "interpretation": "Sự vượt trội của FashionCNN so với Baseline có ý nghĩa thống kê (p < 0.05)",
+      "source": "real_per_sample_predictions"
+    }
+  },
+  "confusion_matrix": [
+    [
+      910,
+      1,
+      18,
+      9,
+      3,
+      1,
+      55,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      983,
+      1,
+      11,
+      1,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      14,
+      1,
+      906,
+      8,
+      44,
+      0,
+      27,
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      2,
+      10,
+      943,
+      21,
+      0,
+      13,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      32,
+      25,
+      910,
+      0,
+      32,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      983,
+      0,
+      10,
+      0,
+      7
+    ],
+    [
+      129,
+      1,
+      74,
+      35,
+      65,
+      0,
+      692,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      970,
+      0,
+      22
+    ],
+    [
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      988,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      20,
+      0,
+      975
+    ]
+  ]
+}

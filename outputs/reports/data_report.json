@@ -1,0 +1,103 @@
+{
+  "dataset_name": "FashionMNIST",
+  "total_raw_samples": 70000,
+  "train_samples": 54000,
+  "val_samples": 6000,
+  "test_samples": 10000,
+  "num_classes": 10,
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "image_shape": [
+    1,
+    28,
+    28
+  ],
+  "pixel_range": [
+    0.0,
+    1.0
+  ],
+  "split_is_disjoint": true,
+  "seed": 42,
+  "class_distribution": [
+    {
+      "class_id": 0,
+      "class_name": "T-shirt/top",
+      "train_count": 5342,
+      "val_count": 658,
+      "test_count": 1000
+    },
+    {
+      "class_id": 1,
+      "class_name": "Trouser",
+      "train_count": 5389,
+      "val_count": 611,
+      "test_count": 1000
+    },
+    {
+      "class_id": 2,
+      "class_name": "Pullover",
+      "train_count": 5388,
+      "val_count": 612,
+      "test_count": 1000
+    },
+    {
+      "class_id": 3,
+      "class_name": "Dress",
+      "train_count": 5438,
+      "val_count": 562,
+      "test_count": 1000
+    },
+    {
+      "class_id": 4,
+      "class_name": "Coat",
+      "train_count": 5393,
+      "val_count": 607,
+      "test_count": 1000
+    },
+    {
+      "class_id": 5,
+      "class_name": "Sandal",
+      "train_count": 5387,
+      "val_count": 613,
+      "test_count": 1000
+    },
+    {
+      "class_id": 6,
+      "class_name": "Shirt",
+      "train_count": 5400,
+      "val_count": 600,
+      "test_count": 1000
+    },
+    {
+      "class_id": 7,
+      "class_name": "Sneaker",
+      "train_count": 5463,
+      "val_count": 537,
+      "test_count": 1000
+    },
+    {
+      "class_id": 8,
+      "class_name": "Bag",
+      "train_count": 5402,
+      "val_count": 598,
+      "test_count": 1000
+    },
+    {
+      "class_id": 9,
+      "class_name": "Ankle boot",
+      "train_count": 5398,
+      "val_count": 602,
+      "test_count": 1000
+    }
+  ]
+}
